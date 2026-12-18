@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZK GAMES | Official</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #050914;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --blue: #00aaff;
+  --dark: #080f20;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5,10,24,.94);
+  border-bottom: 1px solid #087bc9;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--blue);
+  text-shadow: 0 0 20px var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--blue); }
+
+.menu {
+  display: none;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 27px;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 50%, #063b75 0%, transparent 45%),
+    linear-gradient(120deg,#050914,#0c1c39,#030711);
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: 8%;
+  border: 2px solid #008cff;
+  border-radius: 50%;
+  box-shadow: 0 0 60px #008cff,
+              inset 0 0 60px #008cff;
+  opacity: .3;
+  animation: rotate 15s linear infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero small {
+  color: var(--blue);
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(45px,8vw,90px);
+  margin: 20px 0;
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 0 30px #008cff;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+  color: #b8c8df;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  background: linear-gradient(90deg,#007bff,#00c8ff);
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: bold;
+  box-shadow: 0 0 25px #008cff77;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px #00aaff;
+}
+
+section {
+  padding: 85px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 45px;
+}
+
+.section-title span { color: var(--blue); }
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 25px;
+}
+
+.card {
+  padding: 35px 25px;
+  background: linear-gradient(145deg,#122442,#080e1d);
+  border: 1px solid #12518b;
+  border-radius: 15px;
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  border-color: #00c8ff;
+  box-shadow: 0 0 30px #008cff44;
+}
+
+.card .symbol {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #aabbd1;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #00c8ff;
+  text-decoration: none;
+}
+
+.about {
+  background: linear-gradient(120deg,#0b1930,#060b16);
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #b8c8df;
+  line-height: 1.9;
+}
+
+.instagram {
+  text-align: center;
+  background: #080d19;
+}
+
+.insta-card {
+  max-width: 420px;
+  margin: auto;
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid #7136a5;
+  background: linear-gradient(145deg,#24102e,#10172b);
+  box-shadow: 0 0 35px #a42b8a22;
+}
+
+.insta-logo {
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  background: linear-gradient(45deg,#ffb13d,#ed287d,#8438d5);
+}
+
+.insta-logo svg {
+  width: 57px;
+  height: 57px;
+}
+
+.insta-card h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.insta-card p {
+  color: #b9bfd0;
+  margin-bottom: 25px;
+}
+
+.insta-button {
+  display: inline-block;
+  background: linear-gradient(90deg,#833ab4,#fd1d8b,#fcb045);
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  background: #030711;
+  border-top: 1px solid #087bc9;
+  color: #8498b3;
+}
+
+footer strong { color: var(--blue); }
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media(max-width:750px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    background: #080f20;
+  }
+
+  nav.open { display: flex; }
+
+  .menu { display: block; }
+
+  .hero { min-height: 550px; }
+
+  .hero:before {
+    width: 280px;
+    height: 280px;
+    right: -130px;
+  }
+
+  section { padding: 65px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ZK GAMES</div>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+
+  <nav id="nav">
+    <a href="#home" onclick="closeMenu()">Ana Sayfa</a>
+    <a href="#projects" onclick="closeMenu()">Projeler</a>
+    <a href="#about" onclick="closeMenu()">Hakkımızda</a>
+    <a href="#instagram" onclick="closeMenu()">Instagram</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <small>WELCOME TO ZK TECHNOLOGY</small>
+
+    <h1>ZK <span>GAMES</span></h1>
+
+    <p>
+      The Future Is Here.<br>
+      Oyun, yazılım ve yapay zekâ teknolojileri
+      tek platformda.
+    </p>
+
+    <a href="#projects" class="btn">
+      PROJELERİ KEŞFET →
+    </a>
+  </div>
+</div>
+
+<section id="projects">
+  <h2 class="section-title">
+    PROJELERİ<span>MİZ</span>
+  </h2>
+
+  <div class="projects">
+
+    <div class="card">
+      <div class="symbol">⚙️</div>
+      <h3>KZK CORE</h3>
+      <p>Yeni nesil işletim sistemi geliştirme projesi.</p>
+      <a href="#about">Detayları Gör →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🧠</div>
+      <h3>KOZMİKERDO AI</h3>
+      <p>Yapay zekâ ve akıllı teknolojiler platformu.</p>
+      <a href="#about">Detayları Gör →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🎮</div>
+      <h3>ZK BATTLE MOBILE</h3>
+      <p>Kendi oyun dünyamızı geliştirme projesi.</p>
+      <a href="#about">Detayları Gör →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💻</div>
+      <h3>ZK SOFTWARE</h3>
+      <p>Yazılımlar ve dijital araçlar.</p>
+      <a href="#about">Detayları Gör →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">
+    HAKKIMIZ<span>DA</span>
+  </h2>
+
+  <p>
+    ZK GAMES; oyun geliştirme, yazılım,
+    işletim sistemleri ve yapay zekâ alanlarında
+    projeler geliştirmeyi hedefleyen bir teknoloji markasıdır.
+    Geleceğin teknolojilerini bugünden geliştirmek için çalışıyoruz.
+  </p>
+</section>
+
+<section class="instagram" id="instagram">
+  <h2 class="section-title">
+    BİZİ <span>TAKİP ET</span>
+  </h2>
+
+  <div class="insta-card">
+
+    <div class="insta-logo">
+      <svg viewBox="0 0 24 24" fill="none"
+      stroke="white" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+      </svg>
+    </div>
+
+    <h3>ZK GAMES</h3>
+    <p>@zkgamesreal</p>
+
+    <a class="insta-button"
+       href="https://www.instagram.com/zkgamesreal/"
+       target="_blank"
+       rel="noopener noreferrer">
+       INSTAGRAM PROFİLİ →
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <strong>ZK GAMES</strong>
+  <p>Technology of the Future.</p>
+  <br>
+  © 2026 ZK GAMES. Tüm hakları saklıdır.
+  <p>www.zkgames.com.tr</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
